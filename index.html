@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Heart Tree Birthday Animation</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Comfortaa&display=swap');
+  body, html {
+    margin: 0; padding: 0; overflow: hidden;
+    background: black;
+    color: white;
+    font-family: 'Comfortaa', cursive;
+    display: flex; justify-content: center; align-items: center;
+    flex-direction: column;
+    height: 100vh;
+    user-select: none;
+  }
+  #container {
+    position: relative;
+    width: 90vw;
+    max-width: 500px;
+    height: 90vh;
+    max-height: 700px;
+    border: 2px solid white;
+    border-radius: 20px;
+    background: black;
+    overflow: hidden;
+  }
+  .text-overlay {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    top: 10%;
+    font-size: 1.4rem;
+    padding: 0 15px;
+    line-height: 1.35;
+    opacity: 0;
+    transition: opacity 1s ease;
+  }
+  .text-overlay.show {
+    opacity: 1;
+  }
+  /* Characters */
+  .character {
+    position: absolute;
+    bottom: 10%;
+    width: 60px;
+    height: 120px;
+    background: linear-gradient(135deg, #d38fb6 30%, #a95682 70%);
+    border-radius: 30px / 60px;
+    box-shadow: inset 0 5px 10px rgba(255, 255, 255, 0.3);
+  }
+  .girl {
+    left: -80px;
+    animation: girlWalkIn 3s forwards;
+  }
+  .boy {
+    right: -80px;
+    animation: boyWalkIn 3s forwards;
+    animation-delay: 12s;
+  }
+  /* Seed */
+  .seed {
+    position: absolute;
+    bottom: 20%;
+    left: 40%;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #964b00;
+    opacity: 0;
+    transform: scale(0);
+    animation: seedPlant 3s forwards 3s;
+  }
+  /* Water drop hearts */
+  .water-drop {
+    position: absolute;
+    width: 15px;
+    height: 13px;
+    background: red;
+    clip-path: polygon(50% 0%, 61% 11%, 75% 11%, 88% 24%, 88% 39%, 50% 90%, 12% 40%, 12% 24%, 25% 11%, 39% 11%);
+    opacity: 0;
+    transform-origin: center;
+    animation-fill-mode: forwards;
+  }
+  /* Heart-shaped tree */
+  #tree {
+    position: absolute;
+    bottom: 10%;
+    left: 50%;
+    width: 150px;
+    height: 180px;
+    background: red;
+    clip-path: polygon(
+      50% 0%,
+      70% 20%,
+      85% 40%,
+      90% 65%,
+      75% 100%,
+      50% 80%,
+      25% 100%,
+      10% 65%,
+      15% 40%,
+      30% 20%
+    );
+    transform: translateX(-50%) scale(0);
+    transform-origin: bottom center;
+    filter: drop-shadow(0 0 5px #ff5964);
+    animation: treeGrow 6s forwards 6s;
+  }
+  /* Dance area */
+  #dance-area {
+    position: absolute;
+    bottom: 10%;
+    width: 100%;
+    height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 30px;
+    opacity: 0;
+    animation: danceAppear 4s forwards 14s;
+  }
+  /* Dance characters */
+  .dance-character {
+    width: 60px;
+    height: 120px;
+    background: linear-gradient(135deg, #6aa0b9 30%, #3b6e83 70%);
+    border-radius: 30px / 60px;
+    box-shadow: inset 0 5px 10px rgba(255, 255, 255, 0.3);
+    position: relative;
+  }
+  .dance-girl {
+    background: linear-gradient(135deg, #d38fb6 30%, #a95682 70%);
+  }
+  /* Heart petals */
+  .heart-petal {
+    position: fixed;
+    width: 15px;
+    height: 13px;
+    background: red;
+    clip-path: polygon(50% 0%, 61% 11%, 75% 11%, 88% 24%, 88% 39%, 50% 90%, 12% 40%, 12% 24%, 25% 11%, 39% 11%);
+    opacity: 0.8;
+    animation: fall 5s linear forwards;
+  }
+  /* Animations */
+  @keyframes girlWalkIn {
+    0% { left: -80px; }
+    100% { left: 20%; }
+  }
+  @keyframes boyWalkIn {
+    0% { right: -80px; }
+    100% { right: 20%; }
+  }
+  @keyframes seedPlant {
+    0% { opacity: 0; transform: scale(0); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes waterDropFall {
+    0% { opacity: 1; transform: translateY(-20px) scale(0); }
+    50% { opacity: 1; transform: translateY(40px) scale(1); }
+    100% { opacity: 0; transform: translateY(60px) scale(0); }
+  }
+  @keyframes treeGrow {
+    0% { transform: translateX(-50%) scale(0); }
+    100% { transform: translateX(-50%) scale(1); }
+  }
+  @keyframes danceAppear {
+    to { opacity: 1; }
+  }
+  @keyframes fall {
+    0% { opacity: 0.8; transform: translateY(0) rotate(0);}
+    100% { opacity: 0; transform: translateY(600px) rotate(360deg);}
+  }
+</style>
+</head>
+<body>
+<div id="container">
+  <div id="start-text" class="text-overlay show">
+    Любви всей моей жизн—С днём рождения, мой Шохрух… сегодня мир кажется ярче, потому что это твой день.
+  </div>
+  <div class="character girl"></div>
+  <div class="seed"></div>
+  <div id="tree"></div>
+  <div class="character boy"></div>
+  <div id="dance-area" aria-label="Dance scene">
+    <div class="dance-character dance-girl"></div>
+    <div class="dance-character"></div>
+  </div>
+  <div id="end-text" class="text-overlay" style="top: auto; bottom: 10%;">
+    Итак, это для тебя, моя любовь, в твой особенный день. Пусть этот год будет таким же прекрасным, как и ты. С днём рождения ещё раз — всем сердцем, всегда твоя.
+  </div>
+</div>
+
+<script>
+  // Handle showing and hiding scenes in sequence
+  const startText = document.getElementById('start-text');
+  const girl = document.querySelector('.character.girl');
+  const seed = document.querySelector('.seed');
+  const tree = document.getElementById('tree');
+  const boy = document.querySelector('.character.boy');
+  const danceArea = document.getElementById('dance-area');
+  const endText = document.getElementById('end-text');
+  const container = document.getElementById('container');
+
+  // Water drop animation creating heart drops repeatedly near seed location
+  function createWaterDrop(delay) {
+    const drop = document.createElement('div');
+    drop.classList.add('water-drop');
+    container.appendChild(drop);
+    // Random horizontal offset near seed
+    drop.style.left = '43%';
+    drop.style.bottom = '35%';
+    drop.style.animation = `waterDropFall 2s ease forwards`;
+    drop.style.animationDelay = delay + 's';
+    // Remove drop after animation
+    drop.addEventListener('animationend', () => drop.remove());
+  }
+
+  async function animateSequence() {
+    // Start text visible for 3 seconds
+    await new Promise(r => setTimeout(r, 3000));
+    startText.classList.remove('show');
+
+    // Girl walk in - already animated in CSS for 3s
+
+    // Plant seed - fade in and scale
+    seed.style.opacity = '1';
+    seed.style.transform = 'scale(1)';
+
+    // Watering seed - heart drops every 0.7s for 5 times (about 3.5s)
+    for(let i=0; i<5; i++) {
+      createWaterDrop(i*0.7);
+    }
+    await new Promise(r => setTimeout(r, 4000));
+
+    // Grow tree
+    tree.style.transform = 'translateX(-50%) scale(1)';
+    await new Promise(r => setTimeout(r, 6000));
+
+    // Boy walk in
+    boy.style.animationPlayState = "running";
+    await new Promise(r => setTimeout(r, 3000));
+
+    // Girl give heart to boy - simple fade animation on boy element to represent heart transfer
+    boy.style.filter = 'drop-shadow(0 0 15px #ff5964)';
+    await new Promise(r => setTimeout(r, 2000));
+
+    // Show dance area with characters
+    danceArea.style.opacity = '1';
+
+    // Create falling heart petals continuously for 8 seconds
+    let petalsInterval = setInterval(() => {
+      const petal = document.createElement('div');
+      petal.classList.add('heart-petal');
+      petal.style.left = Math.random() * 100 + 'vw';
+      petal.style.animationDuration = (3 + Math.random() * 4) + 's';
+      container.appendChild(petal);
+      setTimeout(() => petal.remove(), 8000);
+    }, 300);
+
+    await new Promise(r => setTimeout(r, 8000));
+    clearInterval(petalsInterval);
+
+    // Show ending text
+    endText.classList.add('show');
+  }
+
+  // Initialize animations and pause boy initially
+  boy.style.animationPlayState = "paused";
+  animateSequence();
+
+</script>
+</body>
+</html>
